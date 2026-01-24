@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useTimer } from "@/context/TimerContext";
+import Image from "next/image";
 import TariffCard from "./TariffCard";
 import BestTariffCard from "./BestTariffCard";
 import InfoBlock from "./InfoBlock";
@@ -66,14 +67,16 @@ export default function TariffSection() {
       </h1>
 
       <div className="w-full max-w-[1216px] mt-8 flex flex-col lg:flex-row gap-8">
-        {/* Left - Image Placeholder */}
+        {/* Left - Person Image */}
         <div className="hidden lg:flex lg:w-[400px] items-end justify-center">
-          <div className="relative w-full h-[500px] bg-gradient-to-t from-dark-bg to-transparent rounded-lg overflow-hidden">
-            <div className="absolute inset-0 flex items-center justify-center text-gray-600">
-              <svg className="w-32 h-32 opacity-30" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-              </svg>
-            </div>
+          <div className="relative w-full h-[500px]">
+            <Image
+              src="/images/person.png"
+              alt="Fitness person"
+              fill
+              className="object-contain object-bottom"
+              priority
+            />
           </div>
         </div>
 
