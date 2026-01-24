@@ -61,7 +61,7 @@ export default function TariffSection() {
 
   return (
     <main >
-      <div className="w-[70%] border border-red p-4 mx-auto max-w-[1300px]">
+      <div className="w-[70%]  p-4 mx-auto max-w-[1300px]">
         <div class="flex justify-start m-0 mb-[100px] " >
           <h1 className=" text-[40px] font-bold">
             Выбери подходящий для себя{" "}
