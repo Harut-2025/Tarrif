@@ -60,73 +60,77 @@ export default function TariffSection() {
   const regularTariffs = tariffs.filter((t) => !t.is_best);
 
   return (
-    <main className="min-h-screen flex flex-col items-center bg-dark-bg px-4 pb-12">
-      <h1 className="w-full max-w-[1216px] mt-[50px] text-center font-montserrat font-semibold text-2xl md:text-[32px] leading-[130%] text-white">
-        Выбери подходящий для себя{" "}
-        <span className="text-tariff-orange">тариф</span>
-      </h1>
-
-      <div className="w-full max-w-[1216px] mt-8 flex flex-col lg:flex-row gap-8">
-        {/* Left - Person Image */}
-        <div className="hidden lg:flex lg:w-[400px] items-end justify-center">
-          <div className="relative w-full h-[500px]">
-            <Image
-              src="/images/person.png"
-              alt="Fitness person"
-              fill
-              className="object-contain object-bottom"
-              priority
-            />
-          </div>
+    <main >
+      <div className="w-[70%] border border-red p-4 mx-auto max-w-[1300px]">
+        <div class="flex justify-start m-0 mb-[100px] " >
+          <h1 className=" text-[40px] font-bold">
+            Выбери подходящий для себя{" "}
+            <span className="text-tariff-orange">тариф</span>
+          </h1>
         </div>
-
-        {/* Right - Tariffs */}
-        <div className="flex-1 flex flex-col gap-4">
-          {bestTariff && (
-            <BestTariffCard
-              tariff={bestTariff}
-              isSelected={selectedTariff === bestTariff.id}
-              isExpired={isExpired}
-              onSelect={setSelectedTariff}
-            />
-          )}
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {regularTariffs.map((tariff) => (
-              <TariffCard
-                key={tariff.id}
-                tariff={tariff}
-                isSelected={selectedTariff === tariff.id}
-                isExpired={isExpired}
-                onSelect={setSelectedTariff}
+        <div className="flex  justify-between flex-wrap ">
+          {/* Left - Person Image */}
+          <div className="hidden lg:flex lg:w-[400px] items-end justify-center">
+            <div className="relative w-full h-[500px]">
+              <Image
+                src="/images/person.png"
+                alt="Fitness person"
+                fill
+                className="object-contain object-bottom"
+                priority
               />
-            ))}
+            </div>
           </div>
 
-          <InfoBlock text="Следуя плану на 3 месяца и более, люди получают в 2 раза лучший результат, чем за 1 месяц." />
+          {/* Right - Tariffs */}
+          <div className="">
+            <div className="mb-[14px]">
+              {bestTariff && (
+                <BestTariffCard
+                  tariff={bestTariff}
+                  isSelected={selectedTariff === bestTariff.id}
+                  isExpired={isExpired}
+                  onSelect={setSelectedTariff}
+                />
+              )}
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {regularTariffs.map((tariff) => (
+                <TariffCard
+                  key={tariff.id}
+                  tariff={tariff}
+                  isSelected={selectedTariff === tariff.id}
+                  isExpired={isExpired}
+                  onSelect={setSelectedTariff}
+                />
+              ))}
+            </div>
 
-          <div className="mt-4">
-            <Checkbox
-              isChecked={isChecked}
-              hasError={checkboxError}
-              onChange={handleCheckboxChange}
-            />
+            <InfoBlock text="Следуя плану на 3 месяца и более, люди получают в 2 раза лучший результат, чем за 1 месяц." />
+
+            <div className="mt-4">
+              <Checkbox
+                isChecked={isChecked}
+                hasError={checkboxError}
+                onChange={handleCheckboxChange}
+              />
+            </div>
+
+            <button
+              onClick={handleBuyClick}
+              className="mt-4 w-full max-w-[300px] mx-auto py-3 rounded-full bg-tariff-orange text-white font-montserrat font-semibold text-lg transition-all hover:brightness-110 active:scale-[0.98] animate-button-pulse"
+            >
+              Купить
+            </button>
+
+            <p className="text-gray-500 text-[10px] text-center mt-3 max-w-[500px] mx-auto">
+              Нажимая кнопку «Купить», Пользователь соглашается на разовое списание денежных средств для получения помесячного доступа к приложению.
+            </p>
           </div>
-
-          <button
-            onClick={handleBuyClick}
-            className="mt-4 w-full max-w-[300px] mx-auto py-3 rounded-full bg-tariff-orange text-white font-montserrat font-semibold text-lg transition-all hover:brightness-110 active:scale-[0.98] animate-button-pulse"
-          >
-            Купить
-          </button>
-
-          <p className="text-gray-500 text-[10px] text-center mt-3 max-w-[500px] mx-auto">
-            Нажимая кнопку «Купить», Пользователь соглашается на разовое списание денежных средств для получения помесячного доступа к приложению.
-          </p>
         </div>
-      </div>
 
-      <GuaranteeSection />
+        <GuaranteeSection />
+      </div>
     </main>
   );
 }

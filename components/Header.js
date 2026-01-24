@@ -14,7 +14,7 @@ export default function Header() {
   const fillColorClass = isWarning ? "fill-timer-red" : "fill-timer-yellow";
 
   return (
-    <header className="sticky top-0 z-50 flex items-center justify-center min-h-[103px] py-2 rounded-b-[60px] bg-header-green">
+    <header className="sticky top-0 z-50 flex items-center justify-center min-h-[103px] py-2  bg-header-green">
       <div className="flex flex-col items-center gap-2">
         <p className="text-white text-center font-montserrat font-semibold text-lg md:text-2xl leading-[130%] tracking-normal px-4">
           Успейте открыть пробную неделю
