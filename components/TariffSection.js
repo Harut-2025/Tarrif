@@ -61,16 +61,16 @@ export default function TariffSection() {
 
   return (
     <main >
-      <div className="w-[70%]  p-4 mx-auto max-w-[1300px]">
-        <div className="flex justify-start m-0 mb-[100px] [@media(min-width:1024px)_and_(max-width:1440px)]:justify-center">
-          <h1 className=" text-[40px] font-bold">
+      <div className="w-[70%] p-4 mx-auto max-w-[1300px] [@media(min-width:375px)_and_(max-width:1024px)]:w-[95%]">
+        <div className="flex justify-start m-0 mb-[100px] [@media(min-width:375px)_and_(max-width:1024px)]:justify-center [@media(min-width:375px)_and_(max-width:1024px)]:mb-[40px] [@media(min-width:1024px)_and_(max-width:1440px)]:justify-center">
+          <h1 className="text-[40px] font-bold [@media(min-width:375px)_and_(max-width:1024px)]:text-[24px] [@media(min-width:375px)_and_(max-width:1024px)]:text-center">
             Выбери подходящий для себя{" "}
             <span className="text-tariff-orange">тариф</span>
           </h1>
         </div>
-        <div className="flex justify-between flex-wrap [@media(min-width:1024px)_and_(max-width:1440px)]:justify-center [@media(min-width:1024px)_and_(max-width:1440px)]:gap-8">
+        <div className="flex justify-between flex-wrap [@media(min-width:375px)_and_(max-width:1024px)]:flex-col [@media(min-width:375px)_and_(max-width:1024px)]:items-center [@media(min-width:1024px)_and_(max-width:1440px)]:justify-center [@media(min-width:1024px)_and_(max-width:1440px)]:gap-8">
           {/* Left - Person Image */}
-          <div className="hidden lg:flex lg:w-[400px] items-end justify-center">
+          <div className="flex w-[280px] h-[350px] items-end justify-center [@media(min-width:375px)_and_(max-width:1024px)]:w-[250px] [@media(min-width:375px)_and_(max-width:1024px)]:h-[300px] [@media(min-width:375px)_and_(max-width:1024px)]:mb-4 lg:w-[400px] lg:h-auto">
             <div className="relative w-full h-[500px]">
               <Image
                 src="/images/person.png"
@@ -83,8 +83,8 @@ export default function TariffSection() {
           </div>
 
           {/* Right - Tariffs */}
-          <div className="[@media(min-width:1024px)_and_(max-width:1440px)]:flex [@media(min-width:1024px)_and_(max-width:1440px)]:flex-col [@media(min-width:1024px)_and_(max-width:1440px)]:items-center">
-            <div className="mb-[14px]">
+          <div className="[@media(min-width:375px)_and_(max-width:1024px)]:flex [@media(min-width:375px)_and_(max-width:1024px)]:flex-col [@media(min-width:375px)_and_(max-width:1024px)]:items-center [@media(min-width:375px)_and_(max-width:1024px)]:w-full [@media(min-width:1024px)_and_(max-width:1440px)]:flex [@media(min-width:1024px)_and_(max-width:1440px)]:flex-col [@media(min-width:1024px)_and_(max-width:1440px)]:items-center">
+            <div className="mb-[14px] [@media(min-width:375px)_and_(max-width:1024px)]:w-full">
               {bestTariff && (
                 <BestTariffCard
                   tariff={bestTariff}
@@ -94,7 +94,7 @@ export default function TariffSection() {
                 />
               )}
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 gap-4 [@media(min-width:375px)_and_(max-width:1024px)]:w-full [@media(min-width:375px)_and_(max-width:1024px)]:grid-cols-1 [@media(min-width:1024px)]:grid-cols-3">
               {regularTariffs.map((tariff) => (
                 <TariffCard
                   key={tariff.id}
@@ -108,7 +108,7 @@ export default function TariffSection() {
 
             <InfoBlock text="Следуя плану на 3 месяца и более, люди получают в 2 раза лучший результат, чем за 1 месяц." />
 
-            <div className="mt-4">
+            <div className="mt-4 [@media(min-width:375px)_and_(max-width:1024px)]:w-full">
               <Checkbox
                 isChecked={isChecked}
                 hasError={checkboxError}
@@ -118,12 +118,12 @@ export default function TariffSection() {
 
             <button
               onClick={handleBuyClick}
-              className="mt-4 w-full max-w-[300px] mx-auto py-3 rounded-full bg-tariff-orange text-white font-montserrat font-semibold text-lg transition-all hover:brightness-110 active:scale-[0.98] animate-button-pulse"
+              className="mt-4 w-full max-w-[300px] mx-auto py-3 rounded-full bg-tariff-orange text-white font-montserrat font-semibold text-lg transition-all hover:brightness-110 active:scale-[0.98] animate-button-pulse [@media(min-width:375px)_and_(max-width:1024px)]:max-w-full"
             >
               Купить
             </button>
 
-            <p className="text-gray-500 text-[10px] text-center mt-3 max-w-[500px] mx-auto">
+            <p className="text-gray-500 text-[10px] text-center mt-3 max-w-[500px] mx-auto [@media(min-width:375px)_and_(max-width:1024px)]:max-w-full">
               Нажимая кнопку «Купить», Пользователь соглашается на разовое списание денежных средств для получения помесячного доступа к приложению.
             </p>
           </div>

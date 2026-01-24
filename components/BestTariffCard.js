@@ -10,7 +10,7 @@ export default function BestTariffCard({ tariff, isSelected, isExpired, onSelect
   return (
     <div
       onClick={() => onSelect(tariff.id)}
-      className={`relative cursor-pointer rounded-[34px]  p-[30px_20px_26px_19px] md:p-[30px_80px_26px_19px] transition-all duration-300 ${
+      className={`relative cursor-pointer rounded-[34px] p-[30px_20px_26px_19px] md:p-[30px_80px_26px_19px] transition-all duration-300 [@media(min-width:375px)_and_(max-width:1024px)]:w-full ${
         isSelected
           ? "bg-[#313637] border-2 border-[#FDB056]"
           : "bg-[#313637] border-2 border-transparent hover:border-[#FDB056]/50"

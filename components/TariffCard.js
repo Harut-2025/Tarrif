@@ -10,7 +10,7 @@ export default function TariffCard({ tariff, isSelected, isExpired, onSelect }) 
   return (
     <div
       onClick={() => onSelect(tariff.id)}
-      className={`relative cursor-pointer rounded-[34px] p-[30px_20px_26px_19px]  transition-all duration-300 ${isSelected
+      className={`relative cursor-pointer rounded-[34px] p-[30px_20px_26px_19px] transition-all duration-300 [@media(min-width:375px)_and_(max-width:1024px)]:w-full [@media(min-width:375px)_and_(max-width:1024px)]:flex [@media(min-width:375px)_and_(max-width:1024px)]:items-center [@media(min-width:375px)_and_(max-width:1024px)]:gap-4 ${isSelected
           ? "bg-[#313637] border-2 border-[#FDB056]"
           : "bg-[#313637] border-2 border-transparent hover:border-[#FDB056]/50"
         }`}
@@ -23,31 +23,33 @@ export default function TariffCard({ tariff, isSelected, isExpired, onSelect }) 
         -{discount}%
       </div>
 
-      {/* Period */}
-      <h3 className="font-montserrat font-bold text-lg text-white mb-2 text-center">
-        {tariff.period}
-      </h3>
+      {/* Period and Price Container */}
+      <div className="[@media(min-width:375px)_and_(max-width:1024px)]:flex-shrink-0">
+        <h3 className="font-montserrat font-bold text-lg text-white mb-2 text-center [@media(min-width:375px)_and_(max-width:1024px)]:text-left [@media(min-width:375px)_and_(max-width:1024px)]:mb-0">
+          {tariff.period}
+        </h3>
 
-      {/* Prices */}
-      <div className="text-center mb-3">
-        {!isExpired ? (
-          <>
-            <p className="font-bold text-2xl md:text-3xl text-[#fffff]">
-              {tariff.price} ₽
-            </p>
-            <p className="text-gray-500 line-through text-sm">
+        {/* Prices */}
+        <div className="text-center mb-3 [@media(min-width:375px)_and_(max-width:1024px)]:text-left [@media(min-width:375px)_and_(max-width:1024px)]:mb-0">
+          {!isExpired ? (
+            <>
+              <p className="font-bold text-2xl md:text-3xl text-[#fffff]">
+                {tariff.price} ₽
+              </p>
+              <p className="text-gray-500 line-through text-sm">
+                {tariff.full_price} ₽
+              </p>
+            </>
+          ) : (
+            <p className="font-bold text-2xl md:text-3xl text-white">
               {tariff.full_price} ₽
             </p>
-          </>
-        ) : (
-          <p className="font-bold text-2xl md:text-3xl text-white">
-            {tariff.full_price} ₽
-          </p>
-        )}
+          )}
+        </div>
       </div>
 
       {/* Description */}
-      <p className="text-gray-400 text-xs text-center">{tariff.text}</p>
+      <p className="text-gray-400 text-xs text-center [@media(min-width:375px)_and_(max-width:1024px)]:text-left [@media(min-width:375px)_and_(max-width:1024px)]:flex-1">{tariff.text}</p>
 
       {/* Selected Indicator */}
       <div
