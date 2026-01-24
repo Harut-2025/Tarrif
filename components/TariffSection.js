@@ -62,13 +62,13 @@ export default function TariffSection() {
   return (
     <main >
       <div className="w-[70%]  p-4 mx-auto max-w-[1300px]">
-        <div class="flex justify-start m-0 mb-[100px] " >
+        <div className="flex justify-start m-0 mb-[100px] [@media(min-width:1024px)_and_(max-width:1440px)]:justify-center">
           <h1 className=" text-[40px] font-bold">
             Выбери подходящий для себя{" "}
             <span className="text-tariff-orange">тариф</span>
           </h1>
         </div>
-        <div className="flex  justify-between flex-wrap ">
+        <div className="flex justify-between flex-wrap [@media(min-width:1024px)_and_(max-width:1440px)]:justify-center [@media(min-width:1024px)_and_(max-width:1440px)]:gap-8">
           {/* Left - Person Image */}
           <div className="hidden lg:flex lg:w-[400px] items-end justify-center">
             <div className="relative w-full h-[500px]">
@@ -83,7 +83,7 @@ export default function TariffSection() {
           </div>
 
           {/* Right - Tariffs */}
-          <div className="">
+          <div className="[@media(min-width:1024px)_and_(max-width:1440px)]:flex [@media(min-width:1024px)_and_(max-width:1440px)]:flex-col [@media(min-width:1024px)_and_(max-width:1440px)]:items-center">
             <div className="mb-[14px]">
               {bestTariff && (
                 <BestTariffCard

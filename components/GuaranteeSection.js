@@ -1,6 +1,6 @@
 export default function GuaranteeSection() {
   return (
-    <div className="w-full  mt-12">
+    <div className="w-full mt-12 [@media(min-width:1024px)_and_(max-width:1440px)]:flex [@media(min-width:1024px)_and_(max-width:1440px)]:flex-col [@media(min-width:1024px)_and_(max-width:1440px)]:items-center [@media(min-width:1024px)_and_(max-width:1440px)]:text-center">
       <button className="max-w-[460px] bg-[#2D3233] text-[#81FE95] border border-[#81FE95] text-[28px] font-medium rounded-[30px] px-6 py-3">
         гарантия возврата 30 дней
       </button>
