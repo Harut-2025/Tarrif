@@ -16,14 +16,14 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 flex items-center justify-center min-h-[103px] py-2  bg-header-green">
       <div className="flex flex-col items-center gap-2">
-        <p className="text-white text-center font-montserrat font-semibold text-lg md:text-2xl leading-[130%] tracking-normal px-4">
+        <p className="text-white text-center font-montserrat font-semibold text-sm min-[480px]:text-lg md:text-2xl leading-[130%] tracking-normal px-4">
           Успейте открыть пробную неделю
         </p>
 
         <div className="flex items-center justify-center w-[157px] h-[52px]">
           <svg
-            width="24"
-            height="24"
+            width="14"
+            height="14"
             viewBox="0 0 12 12"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
@@ -36,20 +36,20 @@ export default function Header() {
           </svg>
 
           <div className={`flex items-center ${isWarning ? "animate-pulse" : ""}`}>
-            <span className={` font-bold text-[40px] leading-none ${timerColorClass}`}>
+            <span className={`font-raleway font-bold text-[28px] min-[480px]:text-[32px] md:text-[40px] leading-[110%] uppercase ${timerColorClass}`}>
               {formatNumber(minutes)}
             </span>
-            <span className={`mx-1.5  font-bold text-[40px] leading-none ${timerColorClass}`}>
+            <span className={`mx-1.5 font-raleway font-bold text-[28px] min-[480px]:text-[32px] md:text-[40px] leading-[110%] uppercase ${timerColorClass}`}>
               :
             </span>
-            <span className={` font-bold text-[40px] leading-none ${timerColorClass}`}>
+            <span className={`font-raleway font-bold text-[28px] min-[480px]:text-[32px] md:text-[40px] leading-[110%] uppercase ${timerColorClass}`}>
               {formatNumber(seconds)}
             </span>
           </div>
 
           <svg
-            width="24"
-            height="24"
+            width="14"
+            height="14"
             viewBox="0 0 12 12"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"

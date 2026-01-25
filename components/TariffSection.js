@@ -57,7 +57,7 @@ export default function TariffSection() {
       <div className="container mx-auto px-4 max-w-[1200px]">
         {/* Header */}
         <header className="py-10 lg:py-16 text-center lg:text-left">
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight">
+          <h1 className="font-montserrat font-bold text-[22px] min-[480px]:text-[24px] md:text-[40px] leading-[110%] tracking-[0.01em] text-left">
             Выбери подходящий для себя{" "}
             <span className="text-tariff-orange">тариф</span>
           </h1>
