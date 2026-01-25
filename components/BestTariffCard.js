@@ -72,7 +72,8 @@ export default function BestTariffCard({ tariff, isSelected, isExpired, onSelect
 
         {/* Right Side: Description Text */}
         <p className="font-montserrat font-normal text-[14px] md:text-base leading-[130%] text-gray-400 max-w-[150px] sm:max-w-[180px] md:max-w-[400px] text-left md:text-left pr-2 md:pr-0">
-          {tariff.text}
+          <span className="md:hidden">Всегда быть в форме</span>
+          <span className="hidden md:inline">{tariff.text}</span>
         </p>
       </div>
     </div>

@@ -36,13 +36,13 @@ export default function Header() {
           </svg>
 
           <div className={`flex items-center ${isWarning ? "animate-pulse" : ""}`}>
-            <span className={`font-raleway font-bold text-[28px] min-[480px]:text-[32px] md:text-[40px] leading-[110%] uppercase ${timerColorClass}`}>
+            <span className={` font-bold text-[28px] min-[480px]:text-[32px] md:text-[40px] leading-[110%] uppercase ${timerColorClass}`}>
               {formatNumber(minutes)}
             </span>
-            <span className={`mx-1.5 font-raleway font-bold text-[28px] min-[480px]:text-[32px] md:text-[40px] leading-[110%] uppercase ${timerColorClass}`}>
+            <span className={`mx-1.5  font-bold text-[28px] min-[480px]:text-[32px] md:text-[40px] leading-[110%] uppercase ${timerColorClass}`}>
               :
             </span>
-            <span className={`font-raleway font-bold text-[28px] min-[480px]:text-[32px] md:text-[40px] leading-[110%] uppercase ${timerColorClass}`}>
+            <span className={` font-bold text-[28px] min-[480px]:text-[32px] md:text-[40px] leading-[110%] uppercase ${timerColorClass}`}>
               {formatNumber(seconds)}
             </span>
           </div>
