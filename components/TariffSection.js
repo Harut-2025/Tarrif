@@ -23,9 +23,7 @@ export default function TariffSection() {
       .then((data) => {
         setTariffs(data);
         const bestTariff = data.find((t) => t.is_best);
-        if (bestTariff) {
-          setSelectedTariff(bestTariff.id);
-        }
+        if (bestTariff) setSelectedTariff(bestTariff.id);
         setLoading(false);
       })
       .catch((err) => {
@@ -43,14 +41,9 @@ export default function TariffSection() {
     alert("Покупка оформлена!");
   };
 
-  const handleCheckboxChange = () => {
-    setIsChecked(!isChecked);
-    if (checkboxError) setCheckboxError(false);
-  };
-
   if (loading) {
     return (
-      <main className="min-h-screen flex flex-col items-center bg-dark-bg pt-12">
+      <main className="min-h-screen flex items-center justify-center bg-dark-bg">
         <p className="text-white text-xl">Загрузка...</p>
       </main>
     );
@@ -60,31 +53,34 @@ export default function TariffSection() {
   const regularTariffs = tariffs.filter((t) => !t.is_best);
 
   return (
-    <main >
-      <div className="w-[70%] p-4 mx-auto max-w-[1300px] [@media(min-width:375px)_and_(max-width:1024px)]:w-[95%]">
-        <div className="flex justify-start m-0 mb-[100px] [@media(min-width:375px)_and_(max-width:1024px)]:justify-center [@media(min-width:375px)_and_(max-width:1024px)]:mb-[40px] [@media(min-width:1024px)_and_(max-width:1440px)]:justify-center">
-          <h1 className="text-[40px] font-bold [@media(min-width:375px)_and_(max-width:1024px)]:text-[24px] [@media(min-width:375px)_and_(max-width:1024px)]:text-center">
+    <main className="w-full bg-dark-bg text-white pb-20">
+      <div className="container mx-auto px-4 max-w-[1200px]">
+        {/* Header */}
+        <header className="py-10 lg:py-16 text-center lg:text-left">
+          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight">
             Выбери подходящий для себя{" "}
             <span className="text-tariff-orange">тариф</span>
           </h1>
-        </div>
-        <div className="flex justify-between flex-wrap [@media(min-width:375px)_and_(max-width:1024px)]:flex-col [@media(min-width:375px)_and_(max-width:1024px)]:items-center [@media(min-width:1024px)_and_(max-width:1440px)]:justify-center [@media(min-width:1024px)_and_(max-width:1440px)]:gap-8">
-          {/* Left - Person Image */}
-          <div className="flex w-[280px] h-[350px] items-end justify-center [@media(min-width:375px)_and_(max-width:1024px)]:w-[250px] [@media(min-width:375px)_and_(max-width:1024px)]:h-[300px] [@media(min-width:375px)_and_(max-width:1024px)]:mb-4 lg:w-[400px] lg:h-auto">
-            <div className="relative w-full h-[500px]">
-              <Image
-                src="/images/person.png"
-                alt="Fitness person"
-                fill
-                className="object-contain object-bottom"
-                priority
-              />
-            </div>
+        </header>
+
+        {/* Main Content Grid */}
+        <div className="flex flex-col lg:flex-row items-center lg:items-start gap-10 lg:gap-16">
+          
+          {/* Left Side: Image - Hidden on small mobile or resized */}
+          <div className="relative w-full max-w-[300px] md:max-w-[400px] aspect-[3/4] lg:sticky lg:top-10">
+            <Image
+              src="/images/person.png"
+              alt="Fitness person"
+              fill
+              className="object-contain object-bottom"
+              priority
+            />
           </div>
 
-          {/* Right - Tariffs */}
-          <div className="[@media(min-width:375px)_and_(max-width:1024px)]:flex [@media(min-width:375px)_and_(max-width:1024px)]:flex-col [@media(min-width:375px)_and_(max-width:1024px)]:items-center [@media(min-width:375px)_and_(max-width:1024px)]:w-full [@media(min-width:1024px)_and_(max-width:1440px)]:flex [@media(min-width:1024px)_and_(max-width:1440px)]:flex-col [@media(min-width:1024px)_and_(max-width:1440px)]:items-center">
-            <div className="mb-[14px] [@media(min-width:375px)_and_(max-width:1024px)]:w-full">
+          {/* Right Side: Tariffs & Checkout */}
+          <div className="flex-1 w-full max-w-[800px]">
+            {/* Best Tariff (Featured) */}
+            <div className="mb-6 w-full">
               {bestTariff && (
                 <BestTariffCard
                   tariff={bestTariff}
@@ -94,7 +90,9 @@ export default function TariffSection() {
                 />
               )}
             </div>
-            <div className="grid grid-cols-1 gap-4 [@media(min-width:375px)_and_(max-width:1024px)]:w-full [@media(min-width:375px)_and_(max-width:1024px)]:grid-cols-1 [@media(min-width:1024px)]:grid-cols-3">
+
+            {/* Regular Tariffs Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
               {regularTariffs.map((tariff) => (
                 <TariffCard
                   key={tariff.id}
@@ -106,30 +104,38 @@ export default function TariffSection() {
               ))}
             </div>
 
-            <InfoBlock text="Следуя плану на 3 месяца и более, люди получают в 2 раза лучший результат, чем за 1 месяц." />
+            {/* Info and Actions */}
+            <div className="space-y-6">
+              <InfoBlock text="Следуя плану на 3 месяца и более, люди получают в 2 раза лучший результат, чем за 1 месяц." />
+              
+              <div className="flex flex-col items-center lg:items-start">
+                <Checkbox
+                  isChecked={isChecked}
+                  hasError={checkboxError}
+                  onChange={() => {
+                    setIsChecked(!isChecked);
+                    if (checkboxError) setCheckboxError(false);
+                  }}
+                />
 
-            <div className="mt-4 [@media(min-width:375px)_and_(max-width:1024px)]:w-full">
-              <Checkbox
-                isChecked={isChecked}
-                hasError={checkboxError}
-                onChange={handleCheckboxChange}
-              />
+                <button
+                  onClick={handleBuyClick}
+                  className="mt-6 w-full md:w-[300px] py-4 rounded-full bg-tariff-orange text-white font-bold text-lg uppercase tracking-wide transition-all hover:brightness-110 active:scale-95 animate-button-pulse"
+                >
+                  Купить
+                </button>
+
+                <p className="mt-4 text-[10px] text-gray-400 text-center lg:text-left leading-relaxed">
+                  Нажимая кнопку «Купить», Пользователь соглашается на разовое списание денежных средств для получения пожизненного доступа к приложению. Пользователь соглашается, что данные кредитной/дебетовой карты будут сохранены для осуществления покупок дополнительных услуг сервиса в случае желания пользователя.
+                </p>
+              </div>
             </div>
-
-            <button
-              onClick={handleBuyClick}
-              className="mt-4 w-full max-w-[300px] mx-auto py-3 rounded-full bg-tariff-orange text-white font-montserrat font-semibold text-lg transition-all hover:brightness-110 active:scale-[0.98] animate-button-pulse [@media(min-width:375px)_and_(max-width:1024px)]:max-w-full"
-            >
-              Купить
-            </button>
-
-            <p className="text-gray-500 text-[10px]  mt-3 max-w-[750px] [@media(min-width:375px)_and_(max-width:1024px)]:max-w-full">
-              Нажимая кнопку «Купить», Пользователь соглашается на разовое списание денежных средств для получения пожизненного доступа к приложению. Пользователь соглашается, что данные кредитной/дебетовой карты будут сохранены для осуществления покупок дополнительных услуг сервиса в случае желания пользователя.
-            </p>
           </div>
         </div>
 
-        <GuaranteeSection />
+        <div className="mt-20">
+          <GuaranteeSection />
+        </div>
       </div>
     </main>
   );
