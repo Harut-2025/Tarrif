@@ -12,7 +12,7 @@ export default function BestTariffCard({ tariff, isSelected, isExpired, onSelect
       onClick={() => onSelect(tariff.id)}
       className={`relative cursor-pointer rounded-[30px] transition-all duration-300 mx-auto
         /* Mobile & Tablet Bridge (375px to 768px) */
-        w-full max-w-[343px] min-h-[130px] p-4 flex flex-row items-center justify-between
+        w-full max-w-[343px] min-[480px]:max-w-none min-h-[130px] py-5 pr-4 pl-5 min-[480px]:pl-[30px] flex flex-row items-center justify-between
         /* Desktop (768px+) */
         md:max-w-full md:h-auto md:p-10 md:flex-row
         ${isSelected
@@ -22,14 +22,14 @@ export default function BestTariffCard({ tariff, isSelected, isExpired, onSelect
     >
       {/* Discount Badge */}
       {!isExpired && (
-        <div className="absolute -top-0.5 left-6 px-2 py-0.5 font-bold bg-red-500 text-white text-sm md:text-[22px] w-fit rounded-b-[6px] md:rounded-b-[8px] z-10">
+        <div className="absolute top-0 right-[50px] min-[480px]:right-[62px] md:right-auto md:-top-0.5 md:left-6 px-2 py-0.5 font-medium text-[13px] min-[480px]:text-[16px] md:text-[22px] leading-[130%] bg-red-500 text-white w-fit rounded-b-[6px] md:rounded-b-[8px] z-10">
           -{discount}%
         </div>
       )}
 
       {/* Badges and Selector */}
-      <div className="absolute top-3 right-4 flex gap-2 items-center">
-        <div className="font-bold text-[10px] md:text-xs text-[#FDB056] uppercase">
+      <div className="absolute top-[6px] right-[14px] md:top-3 md:right-4 flex gap-2 items-center">
+        <div className="font-montserrat font-medium text-[13px] min-[480px]:text-[16px] md:text-xs leading-[130%] tracking-[0.03em] text-[#FDB056] uppercase">
           хит!
         </div>
         <div
@@ -48,22 +48,22 @@ export default function BestTariffCard({ tariff, isSelected, isExpired, onSelect
         
         {/* Left Side: Period & Price */}
         <div className="flex flex-col justify-center flex-shrink-0">
-          <h3 className="font-montserrat font-bold text-lg md:text-2xl text-white">
+          <h3 className="font-montserrat font-medium text-[16px] min-[480px]:text-[18px] md:text-2xl leading-[120%] text-white">
             {tariff.period}
           </h3>
           
           <div className="flex flex-col items-start leading-tight">
             {!isExpired ? (
               <>
-                <span className="font-bold text-2xl md:text-4xl text-[#FDB056]">
+                <span className="font-montserrat font-semibold text-[30px] min-[480px]:text-[34px] md:text-4xl leading-[100%] text-[#FDB056]">
                   {tariff.price} ₽
                 </span>
-                <span className="text-gray-500 line-through text-xs md:text-lg">
+                <span className="font-montserrat font-normal text-[14px] min-[480px]:text-[16px] md:text-lg leading-[120%] text-gray-500 line-through">
                   {tariff.full_price} ₽
                 </span>
               </>
             ) : (
-              <span className="font-bold text-2xl md:text-4xl text-white">
+              <span className="font-montserrat font-semibold text-[30px] min-[480px]:text-[34px] md:text-4xl leading-[100%] text-white">
                 {tariff.full_price} ₽
               </span>
             )}
@@ -71,7 +71,7 @@ export default function BestTariffCard({ tariff, isSelected, isExpired, onSelect
         </div>
 
         {/* Right Side: Description Text */}
-        <p className="text-gray-400 text-[11px] md:text-base max-w-[150px] sm:max-w-[180px] md:max-w-[400px] text-right md:text-left leading-snug pr-2 md:pr-0">
+        <p className="font-montserrat font-normal text-[14px] md:text-base leading-[130%] text-gray-400 max-w-[150px] sm:max-w-[180px] md:max-w-[400px] text-left md:text-left pr-2 md:pr-0">
           {tariff.text}
         </p>
       </div>

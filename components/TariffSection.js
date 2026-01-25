@@ -67,7 +67,7 @@ export default function TariffSection() {
         <div className="flex flex-col lg:flex-row items-center lg:items-start gap-10 lg:gap-16">
           
           {/* Left Side: Image - Hidden on small mobile or resized */}
-          <div className="relative w-full max-w-[300px] md:max-w-[400px] aspect-[3/4] lg:sticky lg:top-10">
+          <div className="relative w-[99.28px] h-[200px] min-[480px]:w-[124.1px] min-[480px]:h-[250px] md:w-full md:max-w-[400px] md:h-auto md:aspect-[3/4] lg:sticky lg:top-10">
             <Image
               src="/images/person.png"
               alt="Fitness person"
