@@ -1,72 +1,46 @@
 "use client";
 
 export default function TariffCard({ tariff, isSelected, isExpired, onSelect }) {
-  const calculateDiscount = (price, fullPrice) => {
-    return Math.round(((fullPrice - price) / fullPrice) * 100);
-  };
-
-  const discount = calculateDiscount(tariff.price, tariff.full_price);
+  const discount = Math.round(((tariff.full_price - tariff.price) / tariff.full_price) * 100);
 
   return (
     <div
       onClick={() => onSelect(tariff.id)}
-      className={`relative cursor-pointer rounded-[34px] transition-all duration-300 mx-auto
-        /* Mobile: Responsive width for <375px, fixed height */
-        w-[92%] max-w-[340px] h-[130px] p-4 flex flex-row items-center gap-4
-        /* Desktop: Resets at md (768px) */
-        md:w-full md:h-auto md:flex-col md:text-center md:p-6 md:gap-2
-        ${isSelected
-          ? "bg-[#313637] border-2 border-[#FDB056] shadow-md shadow-[#FDB056]/5"
-          : "bg-[#313637] border-2 border-transparent hover:border-[#FDB056]/50"
-        }`}
+      className={`relative w-full rounded-[24px]  md:rounded-[30px] p-5 md:p-6 cursor-pointer transition-all border-2 flex flex-row md:flex-col items-center md:justify-between min-h-[110px] md:min-h-[335px] gap-4
+        ${isSelected ? "bg-[#2D3232] border-[#FDB056]" : "bg-[#2D3232] border-transparent hover:border-gray-700"}`}
     >
-      {/* Discount Badge */}
+      {/* Скидка */}
       {!isExpired && (
-        <div
-          className="absolute -top-0.5 left-6 md:left-1/2 md:-translate-x-1/2 px-2 py-1 rounded-b-[8px] text-[10px] md:text-xs font-bold bg-red-500 text-white w-fit min-w-[45px] flex justify-center items-center z-10"
-        >
+        <div className="absolute top-0  md:left-6 right-15   bg-[#FD5656] md:max-w-[60px] text-white px-2 md:px-3 py-1 rounded-b-lg text-[12px] md:text-sm font-bold z-10">
           -{discount}%
         </div>
       )}
 
-      {/* Radio Indicator */}
-      <div
-        className={`absolute top-4 right-4 w-4 h-4 md:w-5 md:h-5 rounded-full border-2 flex items-center justify-center transition-all ${
-          isSelected
-            ? "border-[#FDB056] bg-[#FDB056]"
-            : "border-gray-500 bg-transparent"
-        }`}
-      >
-        {isSelected && <div className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-white" />}
-      </div>
-
-      {/* Period and Price Container */}
-      <div className="flex-shrink-0 flex flex-col justify-center min-w-[90px] md:mt-4">
-        <h3 className="font-montserrat font-bold text-sm md:text-lg text-white leading-tight">
-          {tariff.period}
-        </h3>
-
-        <div className="mt-1">
-          {!isExpired ? (
-            <>
-              <p className="font-bold text-xl md:text-2xl text-white leading-none">
-                {tariff.price} ₽
-              </p>
-              <p className="text-gray-500 line-through text-[10px] md:text-xs mt-0.5">
-                {tariff.full_price} ₽
-              </p>
-            </>
-          ) : (
-            <p className="font-bold text-xl md:text-2xl text-white leading-none">
-              {tariff.full_price} ₽
-            </p>
-          )}
+      {/* Радио-кнопка */}
+      <div className="absolute top-4 right-4 md:top-6 md:right-6">
+        <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${isSelected ? "border-[#FDB056]" : "border-gray-600"}`}>
+          {isSelected && <div className="w-2.5 h-2.5 bg-[#FDB056] rounded-full" />}
         </div>
       </div>
 
-      {/* Description */}
-      <div className="flex-1 pr-4 md:pr-0">
-        <p className="text-gray-400 text-[10px] md:text-xs leading-snug md:mt-2 text-left md:text-center line-clamp-3">
+      {/* Контент: на мобилках в ряд, на десктопе в колонку */}
+      <div className="flex justify-evenly md:flex-col md:items-center w-full mt-2 md:mt-8">
+        <div>
+          <h3 className="text-[16px] mb-[16px] md:text-[24px] font-medium text-white leading-tight md:mb-[20px]">
+            {tariff.period}
+          </h3>
+
+          <div className="flex flex-col md:items-center mt-1 md:mt-4 md:mb-[30px]">
+            <div className="text-[28px] md:text-[48px] font-black text-white leading-none ">
+              {tariff.price} ₽
+            </div>
+            <div className="text-[#919191] md:ml-[60px] ml-[30px] line-through text-[16px] md:text-[24px]">
+              {tariff.full_price} ₽
+            </div>
+          </div>
+        </div>
+        {/* Текст: на мобилках справа/снизу, на десктопе в самом низу */}
+        <p className="text-[12px] md:text-[14px]  mt-2 md:mt-6 leading-tight items-center  max-w-[111px] md:max-w-[140px] md:max-w-none ">
           {tariff.text}
         </p>
       </div>

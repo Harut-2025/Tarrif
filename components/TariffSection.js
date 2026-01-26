@@ -51,36 +51,41 @@ export default function TariffSection() {
 
   const bestTariff = tariffs.find((t) => t.is_best);
   const regularTariffs = tariffs.filter((t) => !t.is_best);
+// ... (ваши импорты и fetch остаются прежними)
 
-  return (
-    <main className="w-full bg-dark-bg text-white pb-20">
-      <div className="container mx-auto px-4 max-w-[1200px]">
-        {/* Header */}
-        <header className="py-10 lg:py-16 text-center lg:text-left">
-          <h1 className="font-montserrat font-bold text-[22px] min-[480px]:text-[24px] md:text-[40px] leading-[110%] tracking-[0.01em] text-left">
-            Выбери подходящий для себя{" "}
-            <span className="text-tariff-orange">тариф</span>
+return (
+    <main className="w-full bg-[#1A1F20] text-white pb-20 font-montserrat">
+      <div className="container mx-auto px-4 max-w-[1100px]">
+        
+        {/* Header - Центрируем на мобилках для соответствия макету */}
+        <header className="py-6 md:pt-16 md:pb-10 text-center lg:text-left">
+          <h1 className="font-bold text-[24px] md:text-[40px] leading-[110%] uppercase">
+            Выбери подходящий для себя <span className="text-[#FDB056]">тариф</span>
           </h1>
         </header>
 
-        {/* Main Content Grid */}
-        <div className="flex flex-col lg:flex-row items-center lg:items-start gap-10 lg:gap-16">
+        {/* Главный Layout: Колонкой на мобилках, Рядом на десктопе */}
+        <div className="flex flex-col lg:flex-row gap-8 items-center lg:items-start">
           
-          {/* Left Side: Image - Hidden on small mobile or resized */}
-          <div className="relative w-[99.28px] h-[200px] min-[480px]:w-[124.1px] min-[480px]:h-[250px] md:w-full md:max-w-[400px] md:h-auto md:aspect-[3/4] lg:sticky lg:top-10">
-            <Image
-              src="/images/person.png"
-              alt="Fitness person"
-              fill
-              className="object-contain object-bottom"
-              priority
-            />
+          {/* Фото: Теперь оно ПЕРВОЕ в мобильной очереди (flex-col) */}
+          {/* Мы убрали hidden lg:block, чтобы оно не пропадало */}
+          <div className="w-full max-w-[300px] md:max-w-[380px] lg:w-1/3">
+            <div className="relative aspect-[3/4] lg:sticky lg:top-10">
+              <Image
+                src="/images/person.png"
+                alt="Fitness person"
+                fill
+                className="object-contain object-bottom"
+                priority
+              />
+            </div>
           </div>
 
-          {/* Right Side: Tariffs & Checkout */}
-          <div className="flex-1 w-full max-w-[800px]">
-            {/* Best Tariff (Featured) */}
-            <div className="mb-6 w-full">
+          {/* Правая часть: Тарифы и оформление */}
+          <div className="flex-1 w-full">
+            <div className="flex flex-col gap-4">
+              
+              {/* Best Tariff (Хит) */}
               {bestTariff && (
                 <BestTariffCard
                   tariff={bestTariff}
@@ -89,44 +94,41 @@ export default function TariffSection() {
                   onSelect={setSelectedTariff}
                 />
               )}
+
+              {/* Сетка тарифов: 1 колонка на мобилках, 3 на десктопе  */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {regularTariffs.map((tariff) => (
+                  <TariffCard
+                    key={tariff.id}
+                    tariff={tariff}
+                    isSelected={selectedTariff === tariff.id}
+                    isExpired={isExpired}
+                    onSelect={setSelectedTariff}
+                  />
+                ))}
+              </div>
             </div>
 
-            {/* Regular Tariffs Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-              {regularTariffs.map((tariff) => (
-                <TariffCard
-                  key={tariff.id}
-                  tariff={tariff}
-                  isSelected={selectedTariff === tariff.id}
-                  isExpired={isExpired}
-                  onSelect={setSelectedTariff}
-                />
-              ))}
-            </div>
-
-            {/* Info and Actions */}
-            <div className="space-y-6">
+            {/* Блок под тарифами */}
+            <div className="mt-8 space-y-6">
               <InfoBlock text="Следуя плану на 3 месяца и более, люди получают в 2 раза лучший результат, чем за 1 месяц." />
               
-              <div className="flex flex-col items-center lg:items-start">
-                <Checkbox
-                  isChecked={isChecked}
+              <div className="flex flex-col items-center lg:items-start max-w-[500px] mx-auto lg:mx-0">
+                <Checkbox 
+                  isChecked={isChecked} 
+                  onChange={() => setIsChecked(!isChecked)}
                   hasError={checkboxError}
-                  onChange={() => {
-                    setIsChecked(!isChecked);
-                    if (checkboxError) setCheckboxError(false);
-                  }}
                 />
 
                 <button
                   onClick={handleBuyClick}
-                  className="mt-6 w-full md:w-[300px] py-4 rounded-full bg-tariff-orange text-white font-bold text-lg uppercase tracking-wide transition-all hover:brightness-110 active:scale-95 animate-button-pulse"
+                  className="mt-6 w-full py-5 rounded-[60px] bg-[#FDB056] text-[#2D3232] font-black text-xl uppercase tracking-wider hover:brightness-110 transition-all active:scale-95 shadow-lg shadow-orange-500/20"
                 >
                   Купить
                 </button>
 
-                <p className="mt-4 text-[10px] text-gray-400 text-center lg:text-left leading-relaxed">
-                  Нажимая кнопку «Купить», Пользователь соглашается на разовое списание денежных средств для получения пожизненного доступа к приложению. Пользователь соглашается, что данные кредитной/дебетовой карты будут сохранены для осуществления покупок дополнительных услуг сервиса в случае желания пользователя.
+                <p className="mt-4 text-[11px] text-gray-500 leading-tight opacity-70 text-center lg:text-left">
+                  Нажимая кнопку «Купить», Пользователь соглашается на разовое списание денежных средств...
                 </p>
               </div>
             </div>
