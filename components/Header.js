@@ -10,8 +10,9 @@ export default function Header() {
 
   const formatNumber = (num) => num.toString().padStart(2, "0");
 
-  const timerColorClass = isWarning ? "text-timer-red" : "text-timer-yellow";
-  const fillColorClass = isWarning ? "fill-timer-red" : "fill-timer-yellow";
+  const isExpired = timeLeft === 0;
+  const timerColorClass = isExpired ? "text-white" : isWarning ? "text-timer-red" : "text-timer-yellow";
+  const fillColorClass = isExpired ? "fill-white" : isWarning ? "fill-timer-red" : "fill-timer-yellow";
 
   return (
     <header className="sticky top-0 z-50 flex items-center justify-center min-h-[103px] py-2  bg-header-green">
