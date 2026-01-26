@@ -51,24 +51,19 @@ export default function TariffSection() {
 
   const bestTariff = tariffs.find((t) => t.is_best);
   const regularTariffs = tariffs.filter((t) => !t.is_best);
-// ... (ваши импорты и fetch остаются прежними)
 
 return (
     <main className="w-full bg-[#1A1F20] text-white pb-20 font-montserrat">
       <div className="container mx-auto px-4 max-w-[1100px]">
         
-        {/* Header - Центрируем на мобилках для соответствия макету */}
         <header className="py-6 md:pt-16 md:pb-10 text-center lg:text-left">
           <h1 className="font-bold text-[24px] md:text-[40px] leading-[110%] uppercase">
             Выбери подходящий для себя <span className="text-[#FDB056]">тариф</span>
           </h1>
         </header>
 
-        {/* Главный Layout: Колонкой на мобилках, Рядом на десктопе */}
         <div className="flex flex-col lg:flex-row gap-8 items-center lg:items-start">
           
-          {/* Фото: Теперь оно ПЕРВОЕ в мобильной очереди (flex-col) */}
-          {/* Мы убрали hidden lg:block, чтобы оно не пропадало */}
           <div className="w-full max-w-[300px] md:max-w-[380px] lg:w-1/3">
             <div className="relative aspect-[3/4] lg:sticky lg:top-10">
               <Image
@@ -81,11 +76,9 @@ return (
             </div>
           </div>
 
-          {/* Правая часть: Тарифы и оформление */}
           <div className="flex-1 w-full">
             <div className="flex flex-col gap-4">
               
-              {/* Best Tariff (Хит) */}
               {bestTariff && (
                 <BestTariffCard
                   tariff={bestTariff}
@@ -95,7 +88,6 @@ return (
                 />
               )}
 
-              {/* Сетка тарифов: 1 колонка на мобилках, 3 на десктопе  */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {regularTariffs.map((tariff) => (
                   <TariffCard
@@ -109,7 +101,6 @@ return (
               </div>
             </div>
 
-            {/* Блок под тарифами */}
             <div className="mt-8 space-y-6">
               <InfoBlock text="Следуя плану на 3 месяца и более, люди получают в 2 раза лучший результат, чем за 1 месяц." />
               
