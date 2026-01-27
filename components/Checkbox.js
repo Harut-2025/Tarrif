@@ -36,20 +36,20 @@ export default function Checkbox({ isChecked, hasError, onChange }) {
       />
       <span
         className={`text-sm transition-colors ${
-          hasError ? "text-red-500" : "text-gray-400"
+          hasError ? "text-red-500" : "text-[#CDCDCD]"
         }`}
       >
         Я согласен с{" "}
         <a
           href="#"
-          className="text-tariff-orange underline hover:text-tariff-orange/80"
+          className={`underline ${hasError ? "text-red-500 hover:text-red-500/80" : "text-[#CDCDCD] hover:text-[#CDCDCD]/80"}`}
         >
           офертой рекуррентных платежей
         </a>{" "}
         и{" "}
         <a
           href="#"
-          className="text-tariff-orange underline hover:text-tariff-orange/80"
+          className={`underline ${hasError ? "text-red-500 hover:text-red-500/80" : "text-[#CDCDCD] hover:text-[#CDCDCD]/80"}`}
         >
           Политикой конфиденциальности
         </a>

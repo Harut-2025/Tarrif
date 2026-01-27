@@ -68,9 +68,9 @@ export default function TariffSection() {
 
   return (
     <main className="w-full bg-[#1A1F20] text-white pb-20 font-montserrat">
-      <div className="container mx-auto px-4 max-w-[1100px]">
-        <header className="py-6 md:pt-16 md:pb-10 text-center lg:text-left">
-          <h1 className="font-bold text-[24px] md:text-[40px] leading-[110%] uppercase">
+      <div className="container mx-auto px-4 max-w-[1216px]">
+        <header className="py-6 md:pt-16 md:pb-10 text-left">
+          <h1 className="font-bold text-[22px] min-[375px]:text-[24px] md:text-[40px] leading-[110%] uppercase">
             Выбери подходящий для себя{" "}
             <span className="text-[#FDB056]">тариф</span>
           </h1>
@@ -78,8 +78,8 @@ export default function TariffSection() {
 
         <div className="flex flex-col lg:flex-row gap-8 items-center lg:items-start">
           {/* Левая картинка */}
-          <div className="w-full max-w-[300px] md:max-w-[380px] lg:w-1/3">
-            <div className="relative aspect-[3/4] lg:sticky lg:top-10">
+          <div className="w-full flex justify-center lg:w-1/3">
+            <div className="relative w-[99px] h-[200px] min-[375px]:w-[124px] min-[375px]:h-[250px] md:w-[380px] md:h-[767px] lg:sticky lg:top-10">
               <Image
                 src="/images/person.png"
                 alt="Fitness person"
@@ -103,7 +103,7 @@ export default function TariffSection() {
               )}
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {regularTariffs.map((tariff) => (
+                {regularTariffs.slice().reverse().map((tariff) => (
                   <TariffCard
                     key={tariff.uiId}
                     tariff={tariff}
