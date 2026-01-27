@@ -11,6 +11,7 @@ import GuaranteeSection from "./GuaranteeSection";
 
 export default function TariffSection() {
   const { isExpired } = useTimer();
+
   const [tariffs, setTariffs] = useState([]);
   const [selectedTariff, setSelectedTariff] = useState(null);
   const [isChecked, setIsChecked] = useState(false);
@@ -21,9 +22,19 @@ export default function TariffSection() {
     fetch("https://t-core.fit-hub.pro/Test/GetTariffs")
       .then((res) => res.json())
       .then((data) => {
-        setTariffs(data);
-        const bestTariff = data.find((t) => t.is_best);
-        if (bestTariff) setSelectedTariff(bestTariff.id);
+
+        const normalizedTariffs = data.map((t, index) => ({
+          ...t,
+          uiId: `${t.id}-${t.is_best ? "best" : "regular"}-${index}`,
+        }));
+
+        setTariffs(normalizedTariffs);
+
+        const bestTariff = normalizedTariffs.find((t) => t.is_best);
+        if (bestTariff) {
+          setSelectedTariff(bestTariff.uiId);
+        }
+
         setLoading(false);
       })
       .catch((err) => {
@@ -37,8 +48,11 @@ export default function TariffSection() {
       setCheckboxError(true);
       return;
     }
+
     setCheckboxError(false);
-    alert("Покупка оформлена!");
+
+    const selected = tariffs.find((t) => t.uiId === selectedTariff);
+    alert(`Покупка оформлена! Тариф id: ${selected?.id}`);
   };
 
   if (loading) {
@@ -52,18 +66,18 @@ export default function TariffSection() {
   const bestTariff = tariffs.find((t) => t.is_best);
   const regularTariffs = tariffs.filter((t) => !t.is_best);
 
-return (
+  return (
     <main className="w-full bg-[#1A1F20] text-white pb-20 font-montserrat">
       <div className="container mx-auto px-4 max-w-[1100px]">
-        
         <header className="py-6 md:pt-16 md:pb-10 text-center lg:text-left">
           <h1 className="font-bold text-[24px] md:text-[40px] leading-[110%] uppercase">
-            Выбери подходящий для себя <span className="text-[#FDB056]">тариф</span>
+            Выбери подходящий для себя{" "}
+            <span className="text-[#FDB056]">тариф</span>
           </h1>
         </header>
 
         <div className="flex flex-col lg:flex-row gap-8 items-center lg:items-start">
-          
+          {/* Левая картинка */}
           <div className="w-full max-w-[300px] md:max-w-[380px] lg:w-1/3">
             <div className="relative aspect-[3/4] lg:sticky lg:top-10">
               <Image
@@ -76,26 +90,26 @@ return (
             </div>
           </div>
 
+          {/* Тарифы */}
           <div className="flex-1 w-full">
             <div className="flex flex-col gap-4">
-              
               {bestTariff && (
                 <BestTariffCard
                   tariff={bestTariff}
-                  isSelected={selectedTariff === bestTariff.id}
+                  isSelected={selectedTariff === bestTariff.uiId}
                   isExpired={isExpired}
-                  onSelect={setSelectedTariff}
+                  onSelect={(id) => setSelectedTariff(id)}
                 />
               )}
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {regularTariffs.map((tariff) => (
                   <TariffCard
-                    key={tariff.id}
+                    key={tariff.uiId}
                     tariff={tariff}
-                    isSelected={selectedTariff === tariff.id}
+                    isSelected={selectedTariff === tariff.uiId}
                     isExpired={isExpired}
-                    onSelect={setSelectedTariff}
+                    onSelect={(id) => setSelectedTariff(id)}
                   />
                 ))}
               </div>
@@ -103,10 +117,10 @@ return (
 
             <div className="mt-8 space-y-6">
               <InfoBlock text="Следуя плану на 3 месяца и более, люди получают в 2 раза лучший результат, чем за 1 месяц." />
-              
+
               <div className="flex flex-col items-center lg:items-start max-w-[500px] mx-auto lg:mx-0">
-                <Checkbox 
-                  isChecked={isChecked} 
+                <Checkbox
+                  isChecked={isChecked}
                   onChange={() => setIsChecked(!isChecked)}
                   hasError={checkboxError}
                 />
@@ -119,7 +133,8 @@ return (
                 </button>
 
                 <p className="mt-4 text-[11px] text-gray-500 leading-tight opacity-70 text-center lg:text-left">
-                  Нажимая кнопку «Купить», Пользователь соглашается на разовое списание денежных средств...
+                  Нажимая кнопку «Купить», Пользователь соглашается на разовое
+                  списание денежных средств...
                 </p>
               </div>
             </div>

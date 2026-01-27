@@ -5,12 +5,12 @@ export default function TariffCard({ tariff, isSelected, isExpired, onSelect }) 
 
   return (
     <div
-      onClick={() => onSelect(tariff.id)}
-      className={`relative w-full rounded-[24px]  md:rounded-[30px] p-5 md:p-6 cursor-pointer transition-all border-2 flex flex-row md:flex-col items-center md:justify-between min-h-[110px] md:min-h-[335px] gap-4
+      onClick={() => onSelect(tariff.uiId)}
+      className={`relative w-full rounded-[24px] md:rounded-[30px] p-5 md:p-6 cursor-pointer transition-all border-2 flex flex-row md:flex-col items-center md:justify-between min-h-[110px] md:min-h-[335px] gap-4
         ${isSelected ? "bg-[#2D3232] border-[#FDB056]" : "bg-[#2D3232] border-transparent hover:border-gray-700"}`}
     >
       {!isExpired && (
-        <div className="absolute top-0  md:left-6 right-15   bg-[#FD5656] md:max-w-[60px] text-white px-2 md:px-3 py-1 rounded-b-lg text-[12px] md:text-sm font-bold z-10">
+        <div className="absolute top-0 md:left-6 right-15 bg-[#FD5656] md:max-w-[60px] text-white px-2 md:px-3 py-1 rounded-b-lg text-[12px] md:text-sm font-bold z-10">
           -{discount}%
         </div>
       )}
@@ -36,7 +36,7 @@ export default function TariffCard({ tariff, isSelected, isExpired, onSelect }) 
             </div>
           </div>
         </div>
-        <p className="text-[12px] md:text-[14px]  mt-2 md:mt-6 leading-tight items-center  max-w-[111px] md:max-w-[140px] md:max-w-none ">
+        <p className="text-[12px] md:text-[14px] mt-2 md:mt-6 leading-tight items-center max-w-[111px] md:max-w-none">
           {tariff.text}
         </p>
       </div>
