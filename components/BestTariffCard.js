@@ -6,7 +6,7 @@ export default function BestTariffCard({ tariff, isSelected, isExpired, onSelect
   return (
     <div
       onClick={() => onSelect(tariff.uiId)}
-      className={`relative w-full rounded-[24px] md:rounded-[30px] p-5 pr-8 md:p-8 cursor-pointer transition-all border-2 flex flex-row items-center justify-between min-h-[110px] md:min-h-[160px]
+      className={`relative w-full rounded-[24px] md:rounded-[30px] p-5  md:p-8 cursor-pointer transition-all border-2 flex flex-row items-center justify-between min-h-[110px] md:min-h-[160px]
         ${isSelected
           ? "bg-[#2D3232] border-[#FDB056] shadow-[0_0_20px_rgba(253,176,86,0.15)]"
           : "bg-[#2D3232] border-transparent hover:border-gray-700"}`}
@@ -32,14 +32,22 @@ export default function BestTariffCard({ tariff, isSelected, isExpired, onSelect
             {tariff.period}
           </h3>
           <div className="flex flex-col mt-1">
-            <span className="text-[30px] max-[320px]:text-[30px] md:text-[50px] font-black text-[#FDB056] leading-none">
-              {tariff.price} ₽
-            </span>
-            <div className="w-[120px] md:w-auto text-right">
-              <span className="text-[#919191] line-through text-[14px] md:text-[20px] font-medium">
+            {!isExpired ? (
+              <>
+                <span className="text-[30px] max-[320px]:text-[30px] md:text-[50px] font-black text-[#FDB056] leading-none">
+                  {tariff.price} ₽
+                </span>
+                <div className="w-[120px] md:w-auto md:text-right text-center">
+                  <span className="text-[#919191] line-through text-[14px] md:text-[20px] font-medium ml-[30px]">
+                    {tariff.full_price} ₽
+                  </span>
+                </div>
+              </>
+            ) : (
+              <span className="text-[23px] md:text-[50px] font-black text-[#FDB056] leading-none">
                 {tariff.full_price} ₽
               </span>
-            </div>
+            )}
           </div>
         </div>
 
